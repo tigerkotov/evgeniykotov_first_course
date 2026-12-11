@@ -1,0 +1,49 @@
+import tkinter as tk
+from random import *
+
+
+
+active = False
+active1 = False
+def rand0():
+    global active
+    print("Нажата")
+    text.config(text="Нажата")
+    if not active:
+        b2 = tk.Button(root, text="сброс", font=("Arial", 26), command=rand1).pack(pady=26, padx=26)
+        active = True
+
+def rand1():
+    global active1
+    print("Сбросило")
+    text.config(text="Не нажимать")
+    if not active1:
+        b3 = tk.Button(root, text="выбор цвета", font=("Arial", 26), command=rand2).pack(pady=26, padx=26)
+        active1 = True
+
+def rand2():
+    a = choice(["black", "white", "blue", "red", "yellow", "green", "purple"])
+    text.config(text=f"{randint(1, 200)}", bg=f"{a}")
+    root.config(bg=f"{a}")
+    print("Выбран цвет")
+    if a == "black":
+        text.config(fg="white")
+    else:
+        text.config(fg="black")
+
+
+
+root = tk.Tk()
+root.title("ГОДЕН")
+root.geometry("500x500")
+root.resizable(False, False)
+root.config(bg="black")
+
+text = tk.Label(root, text="Ок", font=("Arial", 26))
+text.pack(padx=26, pady=26)
+
+
+b1 = tk.Button(root, text="Не нажимать", font=("Arial", 26), command=rand0).pack(pady=26, padx=26)
+
+
+root.mainloop()
